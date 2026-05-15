@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Subscription Confirmed</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="success-body">
+  <main class="container">
+    <img src="./icon-success.svg" alt="success logo" class="svg">
+    <h1 class="sub">Thanks for <span class="sub2">subscribing!</span></h1>
+<p id="successMessage"></p>
+    <button onclick="goBack()" id="dismiss Btn" class="btn2">Dismiss message</button>
+  </main>
+
+<script>
+
+  // GET SAVED EMAIL
+  const savedEmail =
+  localStorage.getItem("userEmail");
+
+  // INSERT EMAIL INTO MESSAGE
+  document.getElementById(
+    "successMessage"
+  ).innerHTML =
+
+  `A confirmation email has been sent to
+  <strong>${savedEmail}</strong>.
+  Please open it and click the button inside
+  to confirm your subscription.`;
+
+  // BACK BUTTON
+  function goBack(){
+
+    window.location.href =
+    "index.html";
+
+  }
+
+</script>
+</body>
+</html>
